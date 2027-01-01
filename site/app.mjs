@@ -14,9 +14,16 @@ function read(){
 function render(){
   $("small-source").media="(max-width: "+applied.small+"px)";
   $("medium-source").media="(max-width: "+applied.medium+"px)";
-  $("small-source").srcset="art/"+applied.study+"-narrow.svg";
-  $("medium-source").srcset="art/"+applied.study+"-middle.svg";
-  img.src="art/"+applied.study+"-wide.svg";
+  // Fixed local resource paths; never construct an image URL from a UI value.
+  if(applied.study==="steps"){
+    $("small-source").srcset="art/steps-narrow.svg";
+    $("medium-source").srcset="art/steps-middle.svg";
+    img.src="art/steps-wide.svg";
+  }else{
+    $("small-source").srcset="art/orbit-narrow.svg";
+    $("medium-source").srcset="art/orbit-middle.svg";
+    img.src="art/orbit-wide.svg";
+  }
   $("rule").textContent=applied.study+" / ≤"+applied.small+" / ≤"+applied.medium;
   $("undo").disabled=!history.length;read();
   requestAnimationFrame(read);img.decode().then(read,read);
@@ -29,7 +36,10 @@ for(const k of ["study","small","medium"])$(k).addEventListener("input",()=>{
   $("status").textContent="Draft not applied";
 });
 $("apply").addEventListener("click",()=>{
-  const next={study:$("study").value,small:Number($("small").value),medium:Number($("medium").value)};
+  const value=$("study").value;
+  if(value!=="orbit"&&value!=="steps")return;
+  const next={study:value==="steps"?"steps":"orbit",small:Number($("small").value),
+    medium:Number($("medium").value)};
   if(!choose(innerWidth,next))return;
   if(JSON.stringify(next)!==JSON.stringify(applied)){history.push(applied);
     if(history.length>20)history.shift();applied=next}
