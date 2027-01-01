@@ -26,4 +26,4 @@ Observed GitHub counts: zero open dependency vulnerability, malware, code-scanni
 
 ## Reproduce checks
 
-Run `npm test` and use the pinned development-only browser test runner documented in README. With `CHROMIUM_PATH` pointing to Chromium, run `npm run test:browser`. Fixtures select actual local image resources, validate measured dwell/source receipts, source media attributes, resize at boundary and boundary+1, native keyboard/touch, Undo/Reset, archive readiness and responsive root fit. No external input or data exchange is needed.
+Run `npm test` and use the pinned development-only browser test runner documented in README. With `CHROMIUM_PATH` pointing to Chromium, run `npm run test:browser`. Fixtures select actual local image resources, validate measured viewport/source receipts, source media attributes, resize at boundary and boundary+1, native keyboard/touch, Undo/Reset, archive readiness and responsive root fit. No external input or data exchange is needed.
