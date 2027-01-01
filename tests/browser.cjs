@@ -34,11 +34,15 @@ async function journey(browser,url,width,motion){
     const w=await page.evaluate(()=>innerWidth);
     const band=w>=medium+1?["wide",960,420]:w>=small+1?["middle",600,400]:["narrow",320,420];
     const file=study+"-"+band[0]+".svg";
-    await page.waitForFunction(({file,band})=>{
+    await page.waitForFunction(({file,band,w})=>{
       const e=document.getElementById("image");
       return e?.complete&&e.currentSrc.endsWith("/"+file)&&e.naturalWidth===band[1]&&e.naturalHeight===band[2]&&
-        document.getElementById("match")?.textContent==="Native selection matches";
-    },{file,band});
+        document.getElementById("match")?.textContent==="Native selection matches"&&
+        document.getElementById("viewport")?.textContent===w+" CSS px"&&innerWidth===w&&
+        document.getElementById("expected")?.textContent===file&&
+        document.getElementById("actual")?.textContent===file&&
+        document.getElementById("natural")?.textContent===band[1]+" × "+band[2]+" intrinsic px";
+    },{file,band,w});
     await eq("viewport",w+" CSS px");await eq("expected",file);await eq("actual",file);
     await eq("natural",band[1]+" × "+band[2]+" intrinsic px");
     assert.equal(await l("small-source").getAttribute("media"),"(max-width: "+small+"px)");
